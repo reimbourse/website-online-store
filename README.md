@@ -12,7 +12,7 @@
 ![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)
 
 A full-stack e-commerce application for a clothing store with a clean, minimalist design.
-Features a RESTful API with JWT authentication, product browsing, cart management, and order placement.
+Features a RESTful API with JWT authentication, product browsing, cart management, and order creation.
 
 *In development.*
 
@@ -24,9 +24,9 @@ Features a RESTful API with JWT authentication, product browsing, cart managemen
 
 ### Prerequisites
 
-- Python 3.10+
-- Node.js 18+
-- PostgreSQL
+- Python 3.12+
+- Node.js 20.19+ or 22.12+
+- PostgreSQL (SSL-enabled for migrations)
 
 ### Backend
 
@@ -52,7 +52,7 @@ CORS_ORIGINS=["http://127.0.0.1:5173","http://localhost:5173"]
 ```
 
 ```bash
-alembic upgrade head
+uv run alembic upgrade head
 
 uv run uvicorn app.main:app --reload
 ```
@@ -61,8 +61,10 @@ API runs at `http://localhost:8000` — docs at `/docs`.
 
 ### Frontend
 
+In a new terminal, from the repository root:
+
 ```bash
-cd website-online-store/frontend
+cd frontend
 
 npm install
 npm run dev
@@ -80,7 +82,11 @@ App runs at `http://localhost:5173`.
 
 **Cart** — `/api/v1/cart` · `/api/v1/cart/items` · `/api/v1/cart/items/{id}`
 
-**Orders** — `/api/v1/orders`
+**Favorites** — `/api/v1/favorites` · `/api/v1/favorites/{id}`
+
+**Orders** — `POST /api/v1/orders`
+
+Cart item quantity is updated with `PATCH /api/v1/cart/items/{id}`.
 
 Protected routes require `Authorization: Bearer <token>`.
 
@@ -94,4 +100,4 @@ Protected routes require `Authorization: Bearer <token>`.
 
 ## License
 
-[WTFPL](http://www.wtfpl.net/) — do what the fuck you want. Enjoy.
+[WTFPL](http://www.wtfpl.net/)
