@@ -6,7 +6,7 @@ from sqlalchemy import ForeignKey, Numeric
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base, UUIDIdMixin
-from app.schemas.product import GenderEnum
+from app.schemas.product import GenderEnum, AgeGroupEnum
 
 if TYPE_CHECKING:
     from app.models.cart import CartItem
@@ -25,6 +25,7 @@ class Product(Base, UUIDIdMixin):
         ForeignKey("collections.id")
     )
     gender: Mapped[GenderEnum | None]
+    age_group: Mapped[AgeGroupEnum | None]
 
     category: Mapped["Category"] = relationship(back_populates="products")
     collection: Mapped["Collection"] = relationship(back_populates="products")

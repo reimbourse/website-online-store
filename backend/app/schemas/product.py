@@ -5,8 +5,13 @@ from pydantic import BaseModel, Field, model_validator
 
 
 class GenderEnum(str, Enum):
-    MAN = "MAN"
-    WOMAN = "WOMAN"
+    MALE = "MALE"
+    FEMALE = "FEMALE"
+    UNISEX = "UNISEX"
+
+
+class AgeGroupEnum(str, Enum):
+    ADULT = "ADULT"
     KID = "KID"
 
 
@@ -69,6 +74,7 @@ class ProductFilterParams(BaseModel):
     max_price: float | None = Field(default=None, ge=0)
     search: str | None = None
     gender: GenderEnum | None = None
+    age_group: AgeGroupEnum | None = None
 
     @model_validator(mode="after")
     def validate_prices(self):
@@ -89,6 +95,7 @@ class ProductResponse(BaseModel):
     colors: list[str]
     sizes: list[str]
     gender: GenderEnum | None = None
+    age_group: AgeGroupEnum | None = None
     default_variant_id: UUID | None = None
 
     class Config:
