@@ -32,6 +32,8 @@ class ProductService:
             )
         if filters.gender is not None:
             query = query.where(Product.gender == filters.gender)
+        if filters.age_group is not None:
+            query = query.where(Product.age_group == filters.gender)
         if filters.color is not None or filters.size is not None:
             query = query.join(Product.variants)
             if filters.color is not None:
@@ -74,6 +76,7 @@ class ProductService:
                     "price": product.price,
                     "category": product.category,
                     "gender": product.gender,
+                    "age_group": product.age_group,
                     "collection": product.collection,
                     "main_image": main_img_url,
                     "colors": available_colors,
