@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 class Category(Base, UUIDIdMixin):
     __tablename__ = "categories"
 
-    name: Mapped[str]
+    name: Mapped[str] = mapped_column(unique=True)
     slug: Mapped[str] = mapped_column(unique=True)
 
     products: Mapped[list["Product"]] = relationship(back_populates="category")

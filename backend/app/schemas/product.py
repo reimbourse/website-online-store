@@ -58,7 +58,7 @@ class ProductDetailResponse(BaseModel):
     id: UUID
     name: str
     description: str | None
-    price: float
+    price: float = Field(ge=0)
     category: CategoryShortResponse | None = None
     collection: CollectionShortResponse | None = None
     images: list[ProductImageResponse]
@@ -84,7 +84,7 @@ class ProductFilterParams(BaseModel):
     def validate_prices(self):
         if self.min_price is not None and self.max_price is not None:
             if self.min_price > self.max_price:
-                raise ValueError("Максимальная цена меньше минимальной")
+                raise ValueError("Максимальная цена не может быть меньше минимальной")
         return self
 
 
@@ -92,7 +92,7 @@ class ProductResponse(BaseModel):
     id: UUID
     name: str
     description: str | None
-    price: float
+    price: float = Field(ge=0)
     category: CategoryShortResponse | None = None
     collection: CollectionShortResponse | None = None
     main_image: str | None
