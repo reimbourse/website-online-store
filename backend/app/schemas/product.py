@@ -45,6 +45,10 @@ class CategoryShortResponse(BaseModel):
 class CollectionShortResponse(BaseModel):
     id: UUID
     name: str
+    season: str | None = Field(
+        default=None,
+        pattern=r"^[0-9]{4}-[0-9]{4}$",
+    )
 
     class Config:
         from_attributes = True
